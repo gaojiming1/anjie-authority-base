@@ -1,6 +1,7 @@
 package utils
 
 import (
+	"fmt"
 	"github.com/fsnotify/fsnotify"
 	"github.com/spf13/viper"
 	"os"
@@ -48,6 +49,8 @@ func init() {
 	viper.AddConfigPath(work + "/config")
 	err := viper.ReadInConfig()
 	if err != nil {
+		fmt.Println(err.Error())
+		panic(err)
 		Logger.Error("loading config error", err)
 	}
 

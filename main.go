@@ -3,8 +3,9 @@ package main
 import (
 	"base-service/routers"
 	"base-service/utils"
+	"github.com/gin-contrib/cors"
 	"github.com/gin-gonic/gin"
-	"net/http"
+	"time"
 )
 
 func main() {
@@ -14,7 +15,8 @@ func main() {
 		gin.SetMode(env)
 	}
 	r := gin.Default()
-	r.Use(Cors())
+
+	r.Use(cors.New(Cors()))
 	//开启 http2
 	r.UseH2C = true
 	routers.BaseRouter(r)
@@ -24,18 +26,18 @@ func main() {
 
 }
 
-func Cors() gin.HandlerFunc {
-	return func(context *gin.Context) {
-		method := context.Request.Method
-
-		context.Header("Access-Control-Allow-Origin", "*")
-		context.Header("Access-Control-Allow-Credentials", "true")
-		context.Header("Access-Control-Allow-Methods", "POST, GET, OPTIONS, PUT, DELETE")
-		context.Header("Access-Control-Expose-Headers", "Content-Length, Access-Control-Allow-Origin, Access-Control-Allow-Headers, Content-Type")
-		context.Header("Access-Control-Allow-Headers", "Content-Type,AccessToken,X-CSRF-Token, Authorization, Refresh_Authorization, Project, Auth")
-		if method == "OPTIONS" {
-			context.AbortWithStatus(http.StatusNoContent)
-		}
-		context.Next()
+func Cors() cors.Config {
+	return cors.Config{
+		AllowOrigins: []string{
+			"http://localhost:3078",
+			//"http://test.local",
+			"https://demo.anjiesoft.com"}, // 明确指定允许的来源
+		AllowMethods: []string{"GET", "POST", "PUT",
+			"PATCH", "DELETE", "HEAD", "OPTIONS"},
+		AllowHeaders: []string{"AccessToken", "X-CSRF-Token", "Content-Type",
+			"Authorization", "Refresh_Authorization", "Project", "Auth"},
+		ExposeHeaders:    []string{"Content-Length", "Access-Control-Allow-Origin", "Access-Control-Allow-Headers", "Content-Type"},
+		AllowCredentials: true,
+		MaxAge:           12 * time.Hour,
 	}
 }

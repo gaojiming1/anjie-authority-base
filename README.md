@@ -4,6 +4,12 @@
 
 [安捷(Anjie)](https://anjiesoft.com)
 
+#### 演示地址
+
+[安捷演示(Anjie)](https://demo.anjiesoft.com)
+默认账号：admin
+默认密码:123456
+
 #### 介绍
 **Anjie 权限系统** 是一款基于项目管理制度设计的多项目权限管控平台，核心目标是通过一套统一的权限体系，实现对多个独立项目的访问控制与资源管理。系统采用前后端分离架构，具备高扩展性、安全性及易用性，可灵活适配不同规模团队的项目权限管理需求。
 
@@ -24,13 +30,12 @@
 
 
 #### 前端地址
-Gitee 官方地址 [地址连接](https://gitee.com/ymxnetg/authority-base-web)
-Github 官方地址 [地址连接](https://blog.gitee.com)
+Gitee 官方地址 [地址连接](https://gitee.com/ymxnetg/anjie-authority-base-web)
+Github 官方地址 [地址连接](https://github.com/anjiesoft/anjie-authority-base-web)
 
 #### 后端地址
-Gitee 官方地址 [地址连接](https://gitee.com/ymxnetg/authority-base)
-Github 官方地址 [地址连接](https://blog.gitee.com)
-
+Gitee 官方地址 [地址连接](https://gitee.com/ymxnetg/anjie-authority-base)
+Github 官方地址 [地址连接](https://github.com/anjiesoft/anjie-authority-base)
 
 
 #### 联系方式
